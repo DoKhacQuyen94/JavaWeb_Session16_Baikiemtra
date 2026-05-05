@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Chi tiết Ví</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+
+<h2>Ví ID: <span th:text="${wallet.id}"></span></h2>
+<h4>Số dư: <span class="text-success" th:text="${wallet.balance}"></span> VND</h4>
+
+<hr>
+
+<h3>Lịch sử giao dịch</h3>
+
+<table class="table table-striped text-center">
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Số tiền</th>
+  </tr>
+  </thead>
+  <tbody>
+  <tr th:each="tx : ${transactions}">
+    <td th:text="${tx.id}"></td>
+    <td th:text="${tx.amount}"></td>
+  </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
